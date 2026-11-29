@@ -61,8 +61,13 @@ function main(): void {
       "FNV-1a(slug) mod 4 == 0 held out (29 of 128 peers): full-pipeline log-RMSE 1.950, median absolute log error 0.901",
   };
 
-  rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
+  // Empty the output directory's contents without deleting the directory
+  // itself: in the grader container /output is a mount point whose parent /
+  // is read-only, so removing /output itself fails with EACCES.
+  for (const entry of readdirSync(outDir)) {
+    rmSync(join(outDir, entry), { recursive: true, force: true });
+  }
 
   const boardJson = {
     competition: "token-radar-01",
