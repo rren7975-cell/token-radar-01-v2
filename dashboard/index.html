@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — which pre-token protocol is worth farming next?</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <h1>Token Radar</h1>
+      <p class="tagline">Which pre-token protocol is worth farming next — and what exactly to do about it.</p>
+    </div>
+    <div class="masthead-meta">
+      <span id="snapshot-line">Snapshot loading…</span>
+      <span id="board-line"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="method" aria-label="How the ranking works">
+    <h2>How the ranking works</h2>
+    <p>
+      Every protocol on the board <strong>records no token</strong> in the snapshot. Its implied launch
+      value comes from the protocols that already have one: we fit
+      <code>log(market cap) = a + b&middot;log(TVL) + c&middot;log(1 + chains)</code>
+      on those peers at run time, add a per-category offset (the median peer residual, shrunk toward
+      zero), then two small bounded adjustments for seven-day TVL growth and for how long the protocol
+      has been listed with no token. Nothing is ranked from a hand-kept list of names — the same
+      formula runs on every protocol's own figures.
+    </p>
+    <p id="model-line" class="model-line">Model fitting…</p>
+    <p id="validation-line" class="validation-line"></p>
+  </section>
+
+  <section class="controls" aria-label="Filter and search">
+    <label class="control">Search
+      <input id="search" type="search" placeholder="Protocol name or slug…" autocomplete="off">
+    </label>
+    <label class="control">Category
+      <select id="category"><option value="">All categories</option></select>
+    </label>
+    <label class="control check"><input id="watchlist-only" type="checkbox"> Watchlist only</label>
+    <label class="control">Sort by
+      <select id="sort">
+        <option value="rank">Rank (implied value)</option>
+        <option value="tvl">TVL</option>
+        <option value="change">7-day change</option>
+        <option value="chains">Chain count</option>
+        <option value="name">Name</option>
+      </select>
+    </label>
+    <span id="shown-count" class="shown-count"></span>
+  </section>
+
+  <section class="top10" aria-label="Top 10 by implied value">
+    <h2>Top 10 by implied value</h2>
+    <div id="top10" class="bars"></div>
+  </section>
+
+  <section id="detail" class="detail" aria-label="Protocol detail" hidden>
+    <div class="detail-head">
+      <h2 id="detail-name"></h2>
+      <span id="detail-rank" class="detail-rank"></span>
+      <button id="detail-close" type="button" aria-label="Close detail">×</button>
+    </div>
+    <h3>How the value is built</h3>
+    <table class="build">
+      <tbody id="detail-build"></tbody>
+    </table>
+    <h3>Facts</h3>
+    <dl id="detail-facts" class="facts"></dl>
+    <h3>How to farm it — 8 steps</h3>
+    <ol id="detail-steps" class="steps"></ol>
+  </section>
+
+  <section class="board" aria-label="Ranked board">
+    <div class="table-wrap">
+      <table id="board-table">
+        <thead>
+          <tr>
+            <th data-key="rank" class="sortable">Rank <span class="arrow"></span></th>
+            <th data-key="name" class="sortable">Protocol <span class="arrow"></span></th>
+            <th data-key="category" class="sortable">Category <span class="arrow"></span></th>
+            <th data-key="chains" class="sortable">Chains <span class="arrow"></span></th>
+            <th data-key="tvl" class="sortable">TVL <span class="arrow"></span></th>
+            <th data-key="change" class="sortable">7d <span class="arrow"></span></th>
+            <th data-key="implied" class="sortable">Implied value <span class="arrow"></span></th>
+            <th>Watchlist</th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+    <p class="board-note">Click any row for its detail view: how the value is built, the facts, and the 8 farm steps.</p>
+  </section>
+
+  <footer>
+    <p>
+      The board covers the snapshot's whole 40-protocol watchlist plus the 157 largest pre-token
+      protocols below the floor, 197 rows in all. Implied values are this radar's own claim, not a
+      prediction that a token will launch or what it will trade at. A protocol is listed as
+      “records no token” when the snapshot carries no token for it — that is the record, not proof.
+    </p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
